@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>X 平台美股指数分析 · 高浏览内容精选</title>
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --card: #ffffff;
+    --text: #1f2329;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --accent: #2563eb;
+    --bull: #d92b2b;
+    --bear: #0f9d58;
+    --neutral: #6b7280;
+    --warn: #b45309;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+  header {
+    background: linear-gradient(135deg, #ffffff 0%, #eef3fb 100%);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+  }
+  h1 { font-size: 26px; margin: 0 0 8px; letter-spacing: -0.3px; }
+  .sub { color: var(--muted); font-size: 14px; margin: 0; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .chip {
+    background: #fff; border: 1px solid var(--line); border-radius: 999px;
+    padding: 5px 12px; font-size: 12px; color: var(--muted);
+  }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 28px; }
+  .stat {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .stat .num { font-size: 24px; font-weight: 700; }
+  .stat .label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  h2 { font-size: 19px; margin: 34px 0 14px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 20px 22px; margin-bottom: 14px; display: grid;
+    grid-template-columns: 44px 1fr; gap: 16px;
+  }
+  .rank {
+    width: 38px; height: 38px; border-radius: 10px; background: #eef2ff;
+    color: var(--accent); font-weight: 700; display: flex; align-items: center;
+    justify-content: center; font-size: 16px;
+  }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+  .author { font-weight: 700; font-size: 15px; }
+  .handle { color: var(--muted); font-size: 13px; }
+  .date { color: var(--muted); font-size: 12px; margin-left: auto; }
+  .metrics { color: var(--muted); font-size: 12px; margin: 6px 0 10px; }
+  .metrics b { color: var(--text); font-weight: 600; }
+  .summary { font-size: 14px; margin: 0 0 10px; }
+  .quote {
+    border-left: 3px solid #d1d5db; padding-left: 12px; color: #4b5563;
+    font-size: 13px; margin: 10px 0;
+  }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 11px; padding: 3px 9px; border-radius: 999px;
+    border: 1px solid var(--line); background: #f9fafb; color: var(--muted);
+  }
+  .tag.bull { color: var(--bull); border-color: #fecaca; background: #fef2f2; }
+  .tag.bear { color: var(--bear); border-color: #bbf7d0; background: #f0fdf4; }
+  .tag.neutral { color: var(--neutral); }
+  .tag.warn { color: var(--warn); border-color: #fed7aa; background: #fffbeb; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .link { font-size: 13px; margin-top: 10px; display: inline-block; }
+  details { margin-top: 8px; }
+  summary { cursor: pointer; color: var(--accent); font-size: 13px; }
+  details .quote { margin-top: 10px; white-space: pre-wrap; }
+  .panel {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 20px 22px;
+  }
+  .panel ul { margin: 8px 0 0; padding-left: 20px; }
+  .panel li { margin-bottom: 8px; font-size: 14px; }
+  .foot {
+    margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line);
+    color: var(--muted); font-size: 12px;
+  }
+  @media (max-width: 720px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .card { grid-template-columns: 1fr; }
+    .rank { width: auto; height: auto; padding: 6px 12px; justify-content: flex-start; }
+    .date { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>X 平台美股指数分析 · 高浏览内容精选</h1>
+  <p class="sub">按浏览量排序，从 SPX 与纳斯达克检索结果中筛选出 10 条最具信息量的分析帖；已剔除纯广告和引流内容，含推广性质的帖子已单独标注。</p>
+  <div class="meta">
+    <span class="chip">采集时间：2026-11-27 16:05–16:59 UTC</span>
+    <span class="chip">数据源：TwitterAPI.io · Top 排序</span>
+    <span class="chip">检索式：("$SPX" OR "S&amp;P 500") / ($NDX OR "Nasdaq 100" OR QQQ) + analysis|outlook|technical</span>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat"><div class="num">10</div><div class="label">精选分析帖</div></div>
+  <div class="stat"><div class="num">315 万</div><div class="label">合计浏览量</div></div>
+  <div class="stat"><div class="num">2.30M</div><div class="label">单条最高浏览</div></div>
+  <div class="stat"><div class="num">6 / 10</div><div class="label">偏谨慎或看空</div></div>
+</div>
+
+<h2>排行榜</h2>
+
+<div class="card">
+  <div class="rank">1</div>
+  <div>
+    <div class="head"><span class="author">Lawrence McDonald</span><span class="handle">@Convertbond</span><span class="date">2026-10-23</span></div>
+    <div class="metrics">浏览 <b>2,300,682</b> · 点赞 212 · 转发 10</div>
+    <p class="summary"><b>结构风险：</b>标普 500 前两大权重股占比从 2016 年的 5.0% 升至 2026 年的 15.4%（苹果 + 英伟达）。每投入标普 100 万美元，就有 15.4 万美元集中在这两只股票上，而它们分别按 11 倍和 17 倍市销率交易。</p>
+    <div class="tags"><span class="tag bear">看空</span><span class="tag">指数结构</span><span class="tag">集中度风险</span></div>
+    <a class="link" href="https://x.com/Convertbond/status/2113739773525569595" target="_blank">查看原帖 →</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="rank">2</div>
+  <div>
+    <div class="head"><span class="author">BraVoCycles Newsletter</span><span class="handle">@BraVoCycles</span><span class="date">2026-11-04</span></div>
+    <div class="metrics">浏览 <b>801,950</b> · 点赞 146 · 转发 11</div>
+    <p class="summary"><b>艾略特波浪：</b>称标普 500 可能出现某种艾略特波浪形态，具体观点引导至免费电子书。信息量偏低，浏览量主要来自账号既有分发能力。</p>
+    <div class="tags"><span class="tag neutral">中性</span><span class="tag warn">含推广</span><span class="tag">波浪理论</span></div>
+    <a class="link" href="https://x.com/BraVoCycles/status/2118068742001434960" target="_blank">查看原帖 →</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="rank">3</div>
+  <div>
+    <div class="head"><span class="author">BraVoCycles Newsletter</span><span class="handle">@BraVoCycles</span><span class="date">2026-11-01</span></div>
+    <div class="metrics">浏览 <b>21,920</b> · 点赞 80 · 转发 10</div>
+    <p class="summary"><b>长期周期：</b>认为标普超级周期第 (III) 浪已运行约 95 年、进入"第九局"，随后应出现 (IV) 浪调整；图示为三角形调整，但不排除更剧烈回调，通常回踩 2000–2009 年那轮 fourth wave 区间。</p>
+    <div class="tags"><span class="tag bear">长期看空</span><span class="tag warn">含推广</span><span class="tag">波浪理论</span></div>
+    <a class="link" href="https://x.com/BraVoCycles/status/2116913441227067454" target="_blank">查看原帖 →</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="rank">4</div>
+  <div>
+    <div class="head"><span class="author">Lance Roberts</span><span class="handle">@LanceRoberts</span><span class="date">2026-11-26</span></div>
+    <div class="metrics">浏览 <b>6,630</b> · 点赞 79 · 转发 6</div>
+    <p class="summary"><b>风控十条：</b>本轮市场修正的生存规则。核心是尊重 200 日均线（标普需在 12 月 16 日前收复约 7,349）、反弹用于再平衡、关注信用利差而非头条、不要抢跑美联储、VIX 约 34 时缩小仓位、用债券而非比特币对冲、分批买质量股。</p>
+    <details>
+      <summary>展开完整十条</summary>
+      <div class="quote">1. 尊重 200 日时钟：标普 $SPX / $SPY 需在 12 月 16 日前收复约 7,349 的 200 日均线，否则更深修正概率上升。
+2. 反弹用于再平衡：在 7,094–7,349 区间减仓超配头寸。
+3. 看信用市场而非头条：高收益利差再走阔 100 个基点，意味着问题比普通修正更严重。
+4. 不要抢跑美联储：期货正在定价更多加息，不要假设货币政策会救市场。
+5. 利用季节性：12 月头两周共同基金分红和年末调仓可能加剧波动；减仓月初强势，寻找月中弱势买点。
+6. 再平衡而非投降：逐步回到目标配置，不要情绪化全进全出。
+7. 按波动率定仓位：VIX 约 34 时缩小仓位。
+8. 用有效的工具对冲：抛售期间债券 $TLT $BND 涨 5.4%，黄金 $GLD 和比特币 $IBIT 未能提供同等保护。
+9. 分批买质量：逐步积累有真实盈利的龙头，而非精准抄底。
+10. 股债一起看：若两者同时下跌，可能是货币政策问题，应提高现金比例。</div>
+    </details>
+    <div class="tags"><span class="tag neutral">中性偏谨慎</span><span class="tag">风险管理</span><span class="tag">200日均线</span></div>
+    <a class="link" href="https://x.com/LanceRoberts/status/2126009686558392585" target="_blank">查看原帖 →</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="rank">5</div>
+  <div>
+    <div class="head"><span class="author">Trading Different</span><span class="handle">@tradingdiff</span><span class="date">2026-11-27</span></div>
+    <div class="metrics">浏览 <b>6,287</b> · 点赞 4 · 转发 0</div>
+    <p class="summary"><b>流动性驱动：</b>英伟达从 242 美元跌到 125 美元，恰好命中图表上标注的巨大流动性区域；作者称"AI 叙事没有救任何人，是流动性完成了这件事"。末尾有工具推广。</p>
+    <div class="tags"><span class="tag neutral">中性</span><span class="tag warn">含推广</span><span class="tag">流动性</span><span class="tag">NVDA</span></div>
+    <a class="link" href="https://x.com/tradingdiff/status/2126285352143085597" target="_blank">查看原帖 →</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="rank">6</div>
+  <div>
+    <div class="head"><span class="author">Stage Analysis</span><span class="handle">@stageanalysis</span><span class="date">2026-11-23</span></div>
+    <div class="metrics">浏览 <b>6,277</b> · 点赞 55 · 转发 1</div>
+    <p class="summary"><b>反弹力度不足：</b>纳指 100 在期权到期和黄仁勋回归消息后急反弹，但仅回到上周四 K 线的下三分之一，仍低于 200 日均线约 5%，处于早期 Stage 4，上方阻力强，短期波动可能继续。</p>
+    <div class="tags"><span class="tag bear">谨慎</span><span class="tag">趋势阶段</span><span class="tag">NDX / QQQ</span></div>
+    <a class="link" href="https://x.com/stageanalysis/status/2125007630439456802" target="_blank">查看原帖 →</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="rank">7</div>
+  <div>
+    <div class="head"><span class="author">John Kicklighter</span><span class="handle">@JohnKicklighter</span><span class="date">2026-11-22</span></div>
+    <div class="metrics">浏览 <b>2,954</b> · 点赞 8 · 转发 0</div>
+    <p class="summary"><b>危机级别抛售：</b>尽管英伟达财报强劲、Anthropic 完成史上最大 IPO，市场跌势反而加速到与历史危机相称的水平。作者以此质疑"好消息即买入"的逻辑。</p>
+    <div class="tags"><span class="tag bear">看空</span><span class="tag">宏观情绪</span></div>
+    <a class="link" href="https://x.com/JohnKicklighter/status/2124608646025826515" target="_blank">查看原帖 →</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="rank">8</div>
+  <div>
+    <div class="head"><span class="author">SmartReversals</span><span class="handle">@SmartReversals</span><span class="date">2026-11-23</span></div>
+    <div class="metrics">浏览 <b>2,724</b> · 点赞 22 · 转发 14</div>
+    <p class="summary"><b>关键点位：</b>SPY 反弹逻辑正在兑现，只要 6,997.2 守住，结构就支持攻克 7,102，并为可持续反弹提供确认。附带邮件订阅推广。</p>
+    <div class="tags"><span class="tag bull">看多</span><span class="tag warn">含推广</span><span class="tag">关键点位</span></div>
+    <a class="link" href="https://x.com/SmartReversals/status/2124866697014411602" target="_blank">查看原帖 →</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="rank">9</div>
+  <div>
+    <div class="head"><span class="author">Macro Daily Co.</span><span class="handle">@macrodailyco</span><span class="date">2026-11-23</span></div>
+    <div class="metrics">浏览 <b>828</b> · 点赞 2 · 转发 0</div>
+    <p class="summary"><b>宏观事件驱动：</b>黄仁勋当天被 reinstated 为英伟达 CEO。帖子覆盖董事会投票、英伟达 Q3 业绩、信用环境与 2018 年对比、VIX、Kalshi 美联储概率，以及周三的 GDP 与 PCE。</p>
+    <div class="tags"><span class="tag neutral">中性</span><span class="tag">宏观日历</span><span class="tag">NVDA</span></div>
+    <a class="link" href="https://x.com/macrodailyco/status/2124877296624427265" target="_blank">查看原帖 →</a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="rank">10</div>
+  <div>
+    <div class="head"><span class="author">Steve Barton</span><span class="handle">@SteveBarton101</span><span class="date">2026-11-21</span></div>
+    <div class="metrics">浏览 <b>520</b> · 点赞 4 · 转发 1</div>
+    <p class="summary"><b>破位与轮动：</b>标普 500 已跌破 200 日均线；资金从股票和美债转向其他资产，可能成为黄金的下一个主要催化剂。作者表示正在为更大范围的股市疲软做准备。</p>
+    <div class="tags"><span class="tag bear">看空</span><span class="tag">200日均线</span><span class="tag">黄金轮动</span></div>
+    <a class="link" href="https://x.com/SteveBarton101/status/2123990429506883657" target="_blank">查看原帖 →</a>
+  </div>
+</div>
+
+<h2>核心分歧</h2>
+<div class="panel">
+  <ul>
+    <li><b>长期结构风险 vs 短期反弹交易：</b>高浏览内容里最有力的两条都是结构性看空（指数集中度、95 年超级周期进入尾声），而短线交易者更关心 7,349 / 7,102 / 6,997 这些具体点位。</li>
+    <li><b>200 日均线争夺：</b>Lance Roberts 给出"12 月 16 日前收复约 7,349"的时间窗；Steve Barton 则直接按已跌破处理。这决定了反弹是"再平衡机会"还是"趋势破坏"。Stage Analysis 补充：纳指仍在 200 日均线下方约 5%，属于早期 Stage 4。</li>
+    <li><b>浏览量不等于质量：</b>第 2 名浏览 80 万但内容只有一句形态判断加电子书引导；第 1、3、5、8 名也含产品推广。真正可操作的信息集中在第 1、4、6、10 条。</li>
+  </ul>
+</div>
+
+<div class="foot">
+  数据基于 X 平台公开推文，按浏览量排序并人工剔除纯广告/引流内容；含推广性质的帖子已标注。浏览量与互动量反映传播范围，不代表观点正确性。本页面仅为公开信息整理，不构成投资建议。
+</div>
+
+</div>
+</body>
+</html>
